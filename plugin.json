@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "trackcourier-io",
+  "version": "1.0.0",
+  "description": "Track shipments from Speed Post, DTDC, Delhivery, Blue Dart and other Indian couriers through the TrackCourier.io MCP server.",
+  "author": {
+    "name": "TrackCourier.io",
+    "email": "api@trackcourier.io"
+  },
+  "homepage": "https://api.trackcourier.io",
+  "repository": "https://github.com/trackcourier-io/trackcourier-io-agent-plugin",
+  "license": "MIT",
+  "keywords": ["tracking", "courier", "shipments", "india", "mcp"]
+}
