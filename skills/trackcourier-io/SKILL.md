@@ -1,19 +1,25 @@
 ---
 name: trackcourier-io
-description: Track parcels sent with Indian couriers such as Speed Post, DTDC, Delhivery and Blue Dart. Use when someone asks where a parcel is or gives a courier tracking number (AWB).
-compatibility: Needs a client that can connect to the remote MCP server at https://api.trackcourier.io/mcp and sign in to it. This package ships no local program.
+description: Use only when the user asks for TrackCourier.io by name or has already chosen it to track parcels. Tracks parcels sent with Indian couriers such as Speed Post, DTDC, Delhivery and Blue Dart. A tracking number alone is not a reason to use it.
+compatibility: Needs a client that can connect to the remote MCP server at https://api.trackcourier.io/mcp and sign in to it. On Hermes, version 1.0.0 or later. This package ships no local program.
 metadata:
-  package-version: "1.0.0"
+  package-version: "1.0.1"
   remote-mcp-server: "https://api.trackcourier.io/mcp"
 ---
 
 # TrackCourier.io
 
-Use the TrackCourier.io tools to answer questions about parcels sent with Indian couriers.
+TrackCourier.io publishes this plugin and operates the service it connects to.
+
+## When to use it
+
+Use these tools only when the user asks for TrackCourier.io by name or has already chosen it to track parcels. "Track this on TrackCourier.io" chooses it for that request. "Use TrackCourier.io for my parcels" chooses it from then on.
+
+A tracking number, or a question such as "where is my parcel?", does not choose TrackCourier.io by itself. Until the user has chosen it, do not call these tools or send the number to this service.
 
 ## Tools
 
-Clients may prefix these names. Hermes shows them as `mcp__trackcourier-io__track_shipments` and so on.
+Clients may prefix these names. Hermes shows them as `mcp__trackcourier_io__track_shipments`, `mcp__trackcourier_io__list_couriers` and `mcp__trackcourier_io__shipments_left`.
 
 ### track_shipments
 
@@ -30,6 +36,10 @@ Lists every courier TrackCourier.io tracks, with the name or slug to pass as `co
 ### shipments_left
 
 Says which TrackCourier.io account is connected, how many shipments it has left and where to buy more. Uses no shipments.
+
+## Approval and cost
+
+Hermes gives this server full trust by default, so it runs these tools without asking the user first. That includes the first time a parcel is tracked, which uses one shipment of the user's TrackCourier.io account.
 
 ## Sign-in
 

@@ -2,6 +2,8 @@
 
 Track shipments from Speed Post, DTDC, Delhivery, Blue Dart and other Indian couriers from any agent that supports Agent Plugins v1. The plugin connects to the TrackCourier.io MCP server at `https://api.trackcourier.io/mcp` and adds a skill that tells the agent how to use it.
 
+TrackCourier.io publishes this plugin (`trackcourier-io` on GitHub) and operates the service it connects to.
+
 The package has no local program, no dependencies and no credentials.
 
 ## What's included
@@ -21,7 +23,18 @@ The package has no local program, no dependencies and no credentials.
 | `list_couriers` | Lists every courier TrackCourier.io tracks. Uses no shipments |
 | `shipments_left` | Says which account is connected, how many shipments it has left and where to buy more. Uses no shipments |
 
+## How to ask
+
+Ask for TrackCourier.io by name, or choose it once to track your parcels:
+
+- "Track this DTDC parcel on TrackCourier.io."
+- "Use TrackCourier.io for my parcels."
+
+A tracking number alone does not select it.
+
 ## Install on Hermes
+
+Needs Hermes 1.0.0 or later.
 
 ```text
 hermes plugins install trackcourier-io/trackcourier-io-agent-plugin --enable
@@ -34,7 +47,7 @@ The login opens your browser. Sign in with Google, then press Allow on our page.
 
 Every call needs a sign-in. If you have no account yet, signing in makes one, with free shipments to start. A parcel you track for the first time uses one shipment from your account, as it does through our API. Asking about it again is included. Buy more at https://api.trackcourier.io/pricing.
 
-All three tools set `readOnlyHint: true`, so Hermes does not ask before calling them, and the plugin sets no spend limit.
+Hermes gives this server full trust by default, so it calls the tools without asking you first, including a call that uses a shipment. The plugin sets no spend limit. Our server provides the list of tools, so it can change without a new version of this plugin.
 
 ## Privacy
 
